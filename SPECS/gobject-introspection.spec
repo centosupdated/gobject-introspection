@@ -2,7 +2,7 @@
 
 Name:           gobject-introspection
 Version:        1.68.0
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        Introspection system for GObject-based libraries
 
 License:        GPLv2+ and LGPLv2+ and MIT
@@ -10,6 +10,8 @@ URL:            https://wiki.gnome.org/Projects/GObjectIntrospection
 Source0:        https://download.gnome.org/sources/gobject-introspection/1.68/%{name}-%{version}.tar.xz
 
 Patch0:         0001-scanner-Add-more-float-types.patch
+Patch1:         0001-build-Avoid-the-doctemplates-hack.patch
+Patch2:         0001-doctool-Add-templates_dir-CLI-argument.patch
 
 BuildRequires:  gcc
 BuildRequires:  bison
@@ -96,6 +98,10 @@ Libraries and headers for gobject-introspection
 %{_mandir}/man1/g-ir-scanner.1*
 
 %changelog
+* Fri Nov 4 2022 Tomas Popela <tpopela@redhat.com> - 1.68.0-11
+- Fix FTBFS for a possible Meson rebase
+- Resolves: rhbz#2140108
+
 * Thu Oct 14 2021 David King <amigadave@amigadave.com> - 1.68.0-10
 - Change Conflicts syntax (#1915339)
 
